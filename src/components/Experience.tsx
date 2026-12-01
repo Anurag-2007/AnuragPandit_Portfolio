@@ -2,6 +2,16 @@ import { motion } from 'framer-motion';
 import { Briefcase, Calendar, MapPin } from 'lucide-react';
 
 const experiences = [
+
+  {
+    role: "Organiser",
+    company: "Google Developer Groups on Campus, IIIT Kalyani",
+    location: "IIIT Kalyani",
+    period: "Oct 2026 — Present",
+    description: "Organizing developer community initiatives, events, and programs for 2400+ developer community.",
+    skills: ["Community Leadership", "Event Management", "Team Coordination"]
+  },
+  
   {
     role: "Growth Marketing Intern",
     company: "PHICSIT",
@@ -18,11 +28,12 @@ const experiences = [
     description: "Active member of the institute’s competitive programming club, regularly practicing algorithmic problem-solving and participating in coding contests.",
     skills: ["Competitive Programming", "Algorithms", "Data Structures"]
   },
+  
   {
     role: "Creative Lead",
     company: "Google Developer Groups on Campus, IIIT Kalyani",
     location: "IIIT Kalyani",
-    period: "Oct 2024 — Present",
+    period: "Oct 2024 — Oct 2026",
     description: "Led visual design and branding for a 500+ member developer community, creating event creatives, posters, and social media content while establishing reusable Figma design systems.",
     skills: ["UI/UX Design", "Figma", "Brand Identity", "Community Leadership"]
   }

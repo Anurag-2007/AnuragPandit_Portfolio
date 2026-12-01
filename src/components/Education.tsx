@@ -8,7 +8,7 @@ const educationData = [
     institution: "Indian Institute of Information Technology (IIIT Kalyani)",
     location: "West Bengal, India",
     description: "Pursuing core computer science engineering with a strong focus on full-stack development, software architecture, and artificial intelligence. Maintaining a CGPA of 7.91.",
-    highlights: ["CGPA: 7.91", "Core Team Member at CodeCubes", "Creative Lead @ GDG On Campus"],
+    highlights: ["CGPA: 7.91", "Core Team Member at CodeCubes", "Organiser @ GDG On Campus"],
     borderGlow: "hover:border-white/20"
   },
   {
