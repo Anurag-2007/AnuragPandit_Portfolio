@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import VideoBackground from './VideoBackground';
 
 const roles = ["Fullstack Developer", "Creative", "Engineer"];
-const HLS_URL = "https://stream.mux.com/Aa02T7oM1wH5Mk5EEVDYhbZ1ChcdhRsS2m1NYyx4Ua1g.m3u8";
+const HERO_VIDEO_URL = "/hero-video.mp4";
 
 export default function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
@@ -43,7 +43,7 @@ export default function Hero() {
 
   return (
     <section ref={heroRef} className="relative w-full min-h-screen flex flex-col justify-between items-center overflow-hidden pt-28 pb-10" id="home">
-      <VideoBackground src={HLS_URL} overlayClasses="bg-black/20" />
+      <VideoBackground src={HERO_VIDEO_URL} playbackRate={1} overlayClasses="bg-black/50" />
       <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-bg to-transparent z-0 pointer-events-none" />
 
       {/* Main Content Box */}

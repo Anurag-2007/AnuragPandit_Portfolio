@@ -6,9 +6,10 @@ interface Props {
   src: string;
   flip?: boolean;
   overlayClasses?: string;
+  playbackRate?: number;
 }
 
-export default function VideoBackground({ src, flip, overlayClasses }: Props) {
+export default function VideoBackground({ src, flip, overlayClasses, playbackRate = 1 }: Props) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isLoaded, setIsLoaded] = useState(false);
 
@@ -16,25 +17,32 @@ export default function VideoBackground({ src, flip, overlayClasses }: Props) {
     const video = videoRef.current;
     if (!video) return;
 
-    let hls: Hls;
-    if (Hls.isSupported()) {
+    const playAtRequestedRate = () => {
+      video.playbackRate = playbackRate;
+      video.play().catch(() => {});
+    };
+
+    let hls: Hls | undefined;
+    const isHls = /\.m3u8(?:$|\?)/i.test(src);
+
+    if (isHls && Hls.isSupported()) {
       hls = new Hls();
       hls.loadSource(src);
       hls.attachMedia(video);
-      hls.on(Hls.Events.MANIFEST_PARSED, () => {
-        video.play().catch(() => {});
-      });
-    } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+      hls.on(Hls.Events.MANIFEST_PARSED, playAtRequestedRate);
+    } else if (isHls && video.canPlayType('application/vnd.apple.mpegurl')) {
       video.src = src;
-      video.addEventListener('loadedmetadata', () => {
-        video.play().catch(() => {});
-      });
+      video.addEventListener('loadedmetadata', playAtRequestedRate, { once: true });
+    } else if (!isHls) {
+      video.src = src;
+      video.load();
+      video.addEventListener('loadedmetadata', playAtRequestedRate, { once: true });
     }
 
     return () => {
       if (hls) hls.destroy();
     };
-  }, [src]);
+  }, [src, playbackRate]);
 
   return (
     <div className="absolute inset-0 z-0 overflow-hidden w-full h-full bg-bg">
