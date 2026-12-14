@@ -17,7 +17,7 @@ const navItems: NavItem[] = [
   { label: 'Experience', hash: '#experience', isExternal: false },
   { 
     label: 'Resume', 
-    href: 'https://docs.google.com/document/d/1gYlnRoRzAJ4a8jC-AcPOwY0A7dBMXaaQgh-kk1bf1q8/edit?tab=t.0', 
+    href: 'https://docs.google.com/document/d/124Mgb8pNSsIIc_jpEb2fsQFzw-nJzZf1/edit?usp=sharing&ouid=102346157227151554699&rtpof=true&sd=true', 
     isExternal: true 
   },
   { label: 'Photography', path: '/photography', icon: Camera, isExternal: false },
